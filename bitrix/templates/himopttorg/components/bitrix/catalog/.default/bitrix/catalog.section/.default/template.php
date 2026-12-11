@@ -102,12 +102,14 @@ foreach ($arResult['ITEMS'] as $key => $arElement):
 <?
 
 }
-
-if ($arResult['DESCRIPTION'] != '' && $_SERVER['REQUEST_URI'] == $arResult['SECTION_PAGE_URL']){
-	print '<p>'.$arResult['DESCRIPTION'].'</p>';
-}
 ?>
 
 <?if($arParams["DISPLAY_BOTTOM_PAGER"]):?>
 	<?=$arResult["NAV_STRING"];?>
 <?endif;?>
+
+<?
+if ($arResult['DESCRIPTION'] != '' && $_SERVER['REQUEST_URI'] == $arResult['SECTION_PAGE_URL']){
+	print '<p>'.$arResult['DESCRIPTION'].'</p>';
+}
+?>
