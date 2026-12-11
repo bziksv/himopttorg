@@ -50,10 +50,14 @@ php_value display_errors 1
 RewriteEngine On
 RewriteRule ^(\.git|scripts|\.local)(/|$) - [F,L]
 RewriteRule ^README\.md$ - [F,L]
+# С www на основной домен без www, сразу по HTTPS
+RewriteCond %{HTTP_HOST} ^www\.himopttorg\.ru$ [NC]
+RewriteRule ^ https://himopttorg.ru%{REQUEST_URI} [R=301,L]
+
+# С HTTP на HTTPS, кроме обмена с 1С
 RewriteCond %{HTTPS} =off
 RewriteCond %{REQUEST_URI} !^/bitrix/admin/1c_exchange.php
-RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [QSA,L]
-
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
 
 	RewriteCond %{REQUEST_FILENAME} !-f
@@ -63,6 +67,9 @@ RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [QSA,L]
 	RewriteRule ^(.*)$ /bitrix/urlrewrite.php [L]
 	RewriteRule .* - [E=REMOTE_USER:%{HTTP:Authorization}]
 	RewriteEngine On
+
+
+
 </IfModule>
 Redirect 301 /articles/aminat-d-i-k/ /catalog/aminat_d/
 Redirect 301 /articles/zhidkosti-antifriz-g11-g12/ /catalog/antifriz_g11_g12/
@@ -162,7 +169,6 @@ Redirect 301 /catalog/aminat_d/ /catalog/sredstva_dlya_vodopodgotovki/aminat_d_p
 Redirect 301 /catalog/sernaya_kislota/ /catalog/kisloty/kislota_akkumulyatornaya_sernaya_/
 Redirect 301 /catalog/rukava_vsasyvayushchie_p/ /catalog/rukava_vsasyvayushchie_b_1/
 Redirect 301 /catalog/rukava_napornye_b/ /catalog/rukava_napornye_b_1/
-Redirect 301 /catalog/tachki_stroitelnye/ /
 Redirect 301 /catalog/manzhety/ /
 
 Redirect 301 /catalog/rastvoriteli_646_r_4_r_5/ /catalog/rastvoriteli_1/
@@ -234,6 +240,7 @@ Redirect 301 /articles/uayt-spirit/ /catalog/uayt_spirit/
 Redirect 301 /articles/khlornaya_izvest/ /catalog/izvest_khlornaya/
 Redirect 301 /articles/emulsol/ /catalog/emulsol/
 Redirect 301 /spravochnik-khimopttorg/karbid-kaltsiya-ispolzovanie-i-mery-predostorozhnosti/ /catalog/karbid_kaltsiya/
+Redirect 301 /contacts/our_team/ /contacts/
 <IfModule mod_dir.c>
 	DirectoryIndex index.php index.html
 </IfModule>
