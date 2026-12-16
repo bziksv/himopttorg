@@ -31,6 +31,13 @@ bitrix/license_key.php
 .local/backup/
 .local/db.env
 
+# Мусор / разведка — не возвращать в web root и деплой
+/info.php
+/test.php
+/hand1CtoSite.php
+/log.txt
+/pathLog.txt
+
 # Сгенерированный отчёт сверки и черновики
 sverka-1c.html
 /Untitled
